@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MMA Splash - Luxury Real Estate</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f1e8;color:#222}
+header{background:#0a1a2f;color:white;padding:18px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:32px;letter-spacing:2px;color:#ffd700}
+header p{font-size:13px;opacity:.9}
+.hero{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200');background-size:cover;background-position:center;color:white;text-align:center;padding:70px 20px}
+.hero h2{font-size:36px;margin-bottom:10px}
+.hero p{font-size:16px;margin-bottom:20px}
+.hero a{background:#ffd700;color:#0a1a2f;padding:12px 22px;border-radius:25px;text-decoration:none;font-weight:bold}
+.filter{max-width:1150px;margin:20px auto;padding:0 15px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.filter button{padding:10px 18px;border:1px solid #0a1a2f;border-radius:20px;background:white;cursor:pointer;font-weight:bold}
+.filter button.active,.filter button:hover{background:#0a1a2f;color:white}
+.grid{max-width:1150px;margin:0 auto;padding:15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+.card img{width:100%;height:210px;object-fit:cover}
+.card-body{padding:16px}
+.badge{display:inline-block;background:#ffd700;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:8px}
+.card-body h3{font-size:19px;margin-bottom:5px}
+.loc{color:#666;font-size:13px;margin-bottom:8px}
+.features{font-size:13px;color:#444;margin-bottom:10px}
+.price{font-size:22px;font-weight:bold;color:#0a1a2f}
+.install{font-size:13px;color:green;margin-bottom:12px}
+.btns{display:flex;gap:8px}
+.btn{flex:1;text-align:center;padding:11px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:14px}
+.view{background:#0a1a2f;color:white}
+.pay{background:#ffd700;color:#0a1a2f}
+.payment{background:white;max-width:1150px;margin:20px auto;padding:25px;border-radius:16px}
+.payment h2{text-align:center;margin-bottom:15px}
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;text-align:center}
+.pay-box{border:1px solid #eee;padding:15px;border-radius:12px;background:#fff9db}
+.pay-box h4{margin-bottom:6px}
+footer{background:#0a1a2f;color:white;text-align:center;padding:25px;margin-top:30px}
+footer b{color:#ffd700}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:14px 18px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 5px 15px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MMA SPLASH</h1>
+<p>Luxury Homes • Lands • Apartments | Enugu • Lagos • Abuja</p>
+</header>
+
+<div class="hero">
+<h2>Find Your Dream Home</h2>
+<p>10 Verified Properties. Pay Small Small. Own Your Home.</p>
+<a href="#properties">View Properties ↓</a>
+</div>
+
+<div class="filter">
+<button class="active" onclick="filterAll(this)">All</button>
+<button onclick="filterCat('house',this)">Houses</button>
+<button onclick="filterCat('apartment',this)">Apartments</button>
+<button onclick="filterCat('land',this)">Land</button>
+</div>
+
+<div class="grid" id="properties">
+
+<!-- 1 -->
+<div class="card" data-cat="house">
+<img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800" alt="House 1">
+<div class="card-body"><span class="badge">FOR SALE • ENUGU</span>
+<h3>4 Bedroom Duplex - Independence Layout</h3><p class="loc">📍 Independence Layout, Enugu</p>
+<p class="features">🛏️ 4 Beds | 🛁 5 Baths | 🚗 3 Parking | POP | Fitted Kitchen</p>
+<p class="price">₦85,000,000</p><p class="install">Or Pay: ₦14,200,000 x 6 Months • 0% Interest</p>
+<div class="btns"><a class="btn view" href="#" onclick="viewProp('4 Bedroom Duplex - Independence Layout','₦85,000,000')">View Details</a><a class="btn pay" href="#" onclick="payNow('4 Bedroom Duplex','85000000')">Pay Now</a></div>
+</div></div>
+
+<!-- 2 -->
+<div class="card" data-cat="apartment">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800" alt="House 2">
+<div class="card-body"><span class="badge">FOR RENT • ENUGU</span>
+<h3>2 Bedroom Apartment - New Haven</h3><p class="loc">📍 New Haven, Enugu</p>
+<p class="features">🛏️ 2 Beds | 🛁 2 Baths | ⚡ 24/7 Light | Security | Water</p>
+<p class="price">₦1,800,000 / Year</p><p class="install">Or Pay: ₦900,000 x 2 Times</p>
+<div class="btns"><a class="btn view" href="#" onclick="viewProp('2 Bedroom Apartment - New Haven','₦1,800,000 / Year')">View Details</a><a class="btn pay" href="#" onclick="payNow('2 Bedroom Apartment','1800000')">Pay Now</a></div>
+</div></div>
+
+<!-- 3 -->
+<div class="card" data-cat="house">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" alt="House 3">
+<div class="card-body"><span class="badge">FOR SALE • LAGOS</span>
+<h3>5 Bedroom Detached Duplex - Lekki</h3><p class="loc">📍 Lekki Phase 1, Lagos</p>
+<p class="features">🛏️ 5 Beds | 🛁 6 Baths | 🏊 Pool | Gym | BQ</p>
+<p class="price">₦250,000,000</p><p class="install">Or Pay: ₦50,000,000 x 5 Months</p>
+<div class="btns"><a class="btn view" href="#" onclick="viewProp('5 Bedroom Lekki Duplex','₦250,000,000')">View Details</a><a class="btn pay" href="#" onclick="payNow('Lekki Duplex','250000000')">Pay Now</a></div>
+</div></div>
+
+<!-- 4 -->
+<div class="card" data-cat="land">
+<img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800" alt="Land 1">
+<div class="card-body"><span class="badge">LAND • ENUGU</span>
+<h3>Full Plot Land - Centenary City</h3><p class="loc">📍 Centenary City, Enugu</p>
+<p class="features">📐 648sqm | C of O | Fenced | Dry Land | Fast Developing</p>
+<p class="price">₦18,000,000</p><p class="install">Or Pay: ₦3,000,000 x 6 Months</p>
+<div class="btns"><a class="btn view" href="#" onclick="viewProp('Full Plot - Centenary City','₦18,000,000')">View Details</a><a class="btn pay" href="#" onclick="payNow('Centenary Land','18000000')">Pay Now</a></div>
+</div></div>
+
+<!-- 5 -->
+<div class="card" data-cat="apartment">
+<img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800" alt="House 5">
+<div class="card-body"><span class="badge">FOR RENT • ABUJA</span>
+<h3>3 Bedroom Apartment - Wuse 2</h3><p class="loc">📍 Wuse 2, Abuja</p>
+<p class="features">🛏️ 3 Beds | 🛁 3 Baths | Lift | Gym | Serene</p>
+<p class="price">₦4,500,000 / Year</p><p class="install">Or Pay: ₦2,250,000 x 2 Times</p>
+<div class="btns"><a class="btn view" href="#" onclick="viewProp('3 Bedroom Wuse 2','₦4,500,000 / Year')">View Details</a><a class="btn pay" href="#" onclick="payNow('Wuse Apartment','4500000')">Pay Now</a></div>
+</div></div>
+
+<!-- 6 -->
+<div class="card" data-cat="house">
+<img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800" alt="House 6">
+<div class="card-body"><span class="badge">FOR SALE • ENUGU</span>
+<h3>3 Bedroom Bungalow - Trans Ekulu</h3><p class="loc">📍 Trans Ekulu, Enugu</p>
+<p class="features">🛏️ 3 Beds | 🛁 3 Baths | Compound | Borehole | Fenced</p>
+<p class="price">₦45,000,000</p><p class="install">Or Pay: ₦7,500,000 x 6 Months</p>
+<div class="btns"><a class="btn view" href="#" onclick="viewProp('3 Bedroom Bungalow Trans Ekulu','₦45,000,000')">View Details</a><a class="btn pay" href="#" onclick="payNow('Trans Ekulu Bungalow','45000000')">Pay Now</a></div>
+</div></div>
+
+<!-- 7 -->
+<div class="card" data-cat="land">
+<img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=800" alt="Land 2">
+<div class="card-body"><span class="badge">LAND • LAGOS</span>
+<h3>Half Plot - Ibeju Lekki</h3><p class="loc">📍 Ibeju Lekki, Lagos</p>
+<p class="features">📐 324sqm | Excision | Near Dangote Refinery | Appreciating</p>
+<p class="price">₦12,500,000</p><p class="install">Or Pay: ₦2,100,000 x 6 Months</p>
+<div class="btns"><a class="btn view" href="#" onclick="viewProp('Half Plot Ibeju Lekki','₦12,500,000')">View Details</a><a class="btn pay" href="#" onclick="payNow('Ibeju Land','12500000')">Pay Now</a></div>
+</div></div>
+
+<!-- 8 -->
+<div class="card" data-cat="apartment">
+<img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800" alt="House 8">
+<div class="card-body"><span class="badge">SHORTLET • ENUGU</span>
+<h3>1 Bedroom Shortlet - GRA Enugu</h3><p class="loc">📍 GRA, Enugu</p>
+<p class="features">🛏️ 1 Bed | 🛁 1 Bath | WiFi | AC | DSTV | Kitchen</p>
+<p class="price">₦45,000 / Night</p><p class="install">Or Pay: ₦280,000 / Week • Discount</p>
+<div class="btns"><a class="btn view" href="#" onclick="viewProp('1 Bedroom Shortlet GRA','₦45,000 / Night')">View Details</a><a class="btn pay" href="#" onclick="payNow('GRA Shortlet','45000')">Pay Now</a></div>
+</div></div>
+
+<!-- 9 -->
+<div class="card" data-cat="house">
+<img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800" alt="House 9">
+<div class="card-body"><span class="badge">FOR SALE • ABUJA</span>
+<h3>4 Bedroom Terrace - Guzape Abuja</h3><p class="loc">📍 Guzape, Abuja</p>
+<p class="features">🛏️ 4 Beds | 🛁 4 Baths | Smart Home | Tarred Road</p>
+<p class="price">₦120,000,000</p><p class="install">Or Pay: ₦20,000,000 x 6 Months</p>
+<div class="btns"><a class="btn view" href="#" onclick="viewProp('4 Bedroom Terrace Guzape','₦120,000,000')">View Details</a><a class="btn pay" href="#" onclick="payNow('Guzape Terrace','120000000')">Pay Now</a></div>
+</div></div>
+
+<!-- 10 -->
+<div class="card" data-cat="house">
+<img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800" alt="House 10">
+<div class="card-body"><span class="badge">NEW • ENUGU</span>
+<h3>5 Bedroom Luxury Villa - Ebeano Tunnel</h3><p class="loc">📍 Ebeano Tunnel, Enugu</p>
+<p class="features">🛏️ 5 Beds | 🛁 6 Baths | 🏊 Pool | Cinema | Smart Home</p>
+<p class="price">₦180,000,000</p><p class="install">Or Pay: ₦30,000,000 x 6 Months</p>
+<div class="btns"><a class="btn view" href="#" onclick="viewProp('5 Bedroom Luxury Villa','₦180,000,000')">View Details</a><a class="btn pay" href="#" onclick="payNow('Luxury Villa','180000000')">Pay Now</a></div>
+</div></div>
+
+</div>
+
+<div class="payment">
+<h2>💳 How To Pay - MMA Splash</h2>
+<div class="pay-grid">
+<div class="pay-box"><h4>🏦 Bank Transfer</h4><p>Account Name: MMA Splash<br>Bank: GTBank<br>Account No: 0123456789<br>Send receipt on WhatsApp</p></div>
+<div class="pay-box"><h4>📱 Pay Small Small</h4><p>Pay in 6 Months<br>0% Interest<br>First Payment = Reservation<br>No Hidden Charges</p></div>
+<div class="pay-box"><h4>💳 Card / Online</h4><p>Pay with ATM Card, Transfer or USSD<br>Secure Payment<br>Instant Receipt</p></div>
+<div class="pay-box"><h4>📞 Inspection</h4><p>Free Inspection<br>Call / WhatsApp: 0800 000 0000<br>Mon - Sat, 9am - 6pm</p></div>
+</div>
+</div>
+
+<footer>
+<h3>MMA SPLASH</h3>
+<p>Your Trusted Real Estate Partner in Nigeria</p>
+<p style="margin-top:12px">Website Design by <b>Sonia Web Dev Global</b></p>
+<p>© 2026 MMA Splash. All Rights Reserved.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/2348000000000">💬 WhatsApp Us</a>
+
+<script>
+function filterAll(btn){document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.card').forEach(c=>c.style.display='block')}
+function filterCat(cat,btn){document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.card').forEach(c=>{c.style.display=c.dataset.cat===cat?'block':'none'})}
+function viewProp(name,price){alert(name+'\nPrice: '+price+'\n\nCall MMA Splash to book free inspection!\nWhatsApp: 0800 000 0000')}
+function payNow(name,amount){let n=prompt('You chose: '+name+'\n\nEnter your Full Name:');if(!n) return;let p=prompt('Enter your Phone Number:');alert('Thank you '+n+'!\n\nYou want to pay for: '+name+'\n\nNext Step:\n1. Transfer to MMA Splash - GTBank 0123456789\n2. Send receipt + your name to WhatsApp 0800 000 0000\n\nWe will confirm you immediately. God bless you!')}
+</script>
+</body>
+</html>
